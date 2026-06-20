@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Parda Faas — expose the corrupt before they cover their tracks."
+    />
+    <meta name="theme-color" content="#0a0b0d" />
+    <title>Parda Faas — पर्दाफास</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@500;700;800&family=Playfair+Display:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+    <div id="app">
+      <section id="boot-screen" class="screen boot-screen active" aria-label="Loading Parda Faas">
+        <div class="boot-scan"></div>
+        <div class="boot-symbol" aria-hidden="true">
+          <span>PF</span>
+        </div>
+        <p class="eyebrow">CONFIDENTIAL // PRESS ACCESS</p>
+        <h1>PARDA FAAS <span>पर्दाफास</span></h1>
+        <p class="tagline">Expose the corrupt before they cover their tracks.</p>
+        <div class="boot-lines" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <button id="enter-btn" class="primary-btn">
+          <span>Enter newsroom</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </section>
+
+      <section id="onboarding-screen" class="screen onboarding-screen" aria-label="Choose investigator">
+        <header class="simple-header">
+          <div class="brand-mark">PF</div>
+          <span>FIELD OPERATIONS / RECRUITMENT</span>
+        </header>
+        <main class="onboarding-main">
+          <div class="onboarding-copy">
+            <p class="eyebrow red">CHOOSE YOUR METHOD</p>
+            <h2>What kind of investigator are you?</h2>
+            <p>
+              Your method changes how you uncover the truth. You can change your tactics,
+              but your reputation starts here.
+            </p>
+          </div>
+          <div class="archetype-grid">
+            <button class="archetype-card selected" data-archetype="methodical">
+              <span class="card-number">01</span>
+              <span class="archetype-icon">⌕</span>
+              <span class="archetype-title">Methodical</span>
+              <span class="archetype-subtitle">Slow. Precise. Unshakable.</span>
+              <span class="archetype-stat"><b>+20%</b> evidence credibility</span>
+              <span class="selection-mark">SELECTED</span>
+            </button>
+            <button class="archetype-card" data-archetype="aggressive">
+              <span class="card-number">02</span>
+              <span class="archetype-icon">ϟ</span>
+              <span class="archetype-title">Fast & Aggressive</span>
+              <span class="archetype-subtitle">Act first. Break the story.</span>
+              <span class="archetype-stat"><b>−1</b> action cost on first lead</span>
+              <span class="selection-mark">SELECT</span>
+            </button>
+            <button class="archetype-card" data-archetype="networker">
+              <span class="card-number">03</span>
+              <span class="archetype-icon">⌘</span>
+              <span class="archetype-title">Networker</span>
+              <span class="archetype-subtitle">People reveal what paper hides.</span>
+              <span class="archetype-stat"><b>+25%</b> witness cooperation</span>
+              <span class="selection-mark">SELECT</span>
+            </button>
+          </div>
+          <div class="name-field">
+            <label for="player-name">PRESS NAME</label>
+            <input id="player-name" maxlength="18" value="Sajha Reporter" autocomplete="off" />
+          </div>
+          <button id="begin-btn" class="primary-btn wide">
+            Issue press credentials <span>→</span>
+          </button>
+        </main>
+      </section>
+
+      <section id="dashboard-screen" class="screen dashboard-screen" aria-label="Investigation dashboard">
+        <header class="app-header">
+          <button class="brand-lockup" data-go-dashboard aria-label="Parda Faas home">
+            <span class="brand-mark">PF</span>
+            <span><b>PARDA FAAS</b><small>पर्दाफास</small></span>
+          </button>
+          <div class="header-actions">
+            <div class="streak-chip" title="Active investigation streak">
+              <span>●</span><b id="streak-value">4</b> DAY STREAK
+            </div>
+            <button class="avatar-btn" id="profile-btn" aria-label="View investigator record">SR</button>
+          </div>
+        </header>
+
+        <div class="news-ticker" aria-label="Fictional breaking news">
+          <span class="ticker-label">BREAKING</span>
+          <div class="ticker-window">
+            <div class="ticker-track">
+              <span>Audit flags irregularities in Karnali infrastructure budget</span>
+              <span>Municipal records vanish hours before public hearing</span>
+              <span>Citizen investigators expose ghost road contract</span>
+              <span>Anonymous source offers files from Singha Durbar office</span>
+            </div>
+          </div>
+        </div>
+
+        <main class="dashboard-main">
+          <section class="welcome-row">
+            <div>
+              <p class="eyebrow">FIELD DESK / KATHMANDU</p>
+              <h2>Good evening, <span id="dashboard-name">Investigator.</span></h2>
+              <p id="confidence-copy">You have solved 8 of your last 10 cases — top 15% this week.</p>
+            </div>
+            <div class="rank-seal">
+              <span>RANK</span>
+              <b>#14</b>
+              <small>RISING REPORTER</small>
+            </div>
+          </section>
+
+          <section class="case-alert">
+            <div class="alert-icon">!</div>
+            <div>
+              <p class="eyebrow red">URGENT ASSIGNMENT</p>
+              <h3>The road that exists only on paper</h3>
+              <p>
+                A village waited three monsoons for a road the government says is complete.
+                NPR 48 million is gone. No investigator has touched the file.
+              </p>
+              <div class="case-meta">
+                <span><b>6</b> days neglected</span>
+                <span><b>3</b> rival investigators</span>
+                <span><b>Ward</b> level</span>
+              </div>
+            </div>
+            <button id="open-case-btn" class="primary-btn">
+              Take the case <span>→</span>
+            </button>
+          </section>
+
+          <section class="dashboard-grid">
+            <article class="panel active-cases">
+              <div class="panel-heading">
+                <div><p class="eyebrow">ACTIVE CASES</p><h3>Your desk</h3></div>
+                <span>1 OPEN</span>
+              </div>
+              <button class="case-row" id="resume-case-btn">
+                <span class="case-code">PF-071</span>
+                <span class="case-row-main">
+                  <b>Project Seto Bato</b>
+                  <small>Evidence goes cold in <strong id="cold-timer">11h 42m</strong></small>
+                </span>
+                <span class="mini-progress"><i id="dashboard-progress"></i></span>
+                <span>→</span>
+              </button>
+              <div class="neglected-row">
+                <span class="pulse-dot"></span>
+                <span><b>4 cases</b> have no active investigator. If not you, who?</span>
+              </div>
+            </article>
+
+            <article class="panel leaderboard-panel">
+              <div class="panel-heading">
+                <div><p class="eyebrow">YOUR CIRCLE</p><h3>Weekly standings</h3></div>
+                <button class="text-btn">GLOBAL ↗</button>
+              </div>
+              <ol class="leader-list">
+                <li><span class="position">1</span><span class="leader-avatar amber">AN</span><span><b>Aayush N.</b><small>3 exposés</small></span><strong>2,840</strong></li>
+                <li><span class="position">2</span><span class="leader-avatar blue">MK</span><span><b>Meera K.</b><small>2 exposés</small></span><strong>2,410</strong></li>
+                <li class="you"><span class="position">3</span><span class="leader-avatar red" id="leader-initials">SR</span><span><b id="leader-name">You</b><small>2 exposés</small></span><strong id="player-score">2,180</strong></li>
+                <li><span class="position">4</span><span class="leader-avatar green">RP</span><span><b>Rijan P.</b><small>1 exposé</small></span><strong>1,990</strong></li>
+              </ol>
+            </article>
+
+            <article class="panel identity-panel">
+              <p class="eyebrow">YOUR METHOD</p>
+              <div class="method-badge" id="method-badge">⌕</div>
+              <h3 id="method-name">Methodical</h3>
+              <p id="method-description">You verify before you accuse. Your exposés carry weight.</p>
+              <div class="reputation">
+                <span>Credibility reputation</span><b id="reputation-value">82</b>
+                <div><i id="reputation-bar"></i></div>
+              </div>
+            </article>
+
+            <article class="panel journey-panel">
+              <div class="panel-heading">
+                <div><p class="eyebrow">INVESTIGATOR RECORD</p><h3>Your journey</h3></div>
+              </div>
+              <div class="journey-line">
+                <div><span></span><p><b>First press badge issued</b><small>Three months ago</small></p></div>
+                <div><span></span><p><b>Exposed procurement fraud</b><small>Bagmati Province · +420 rep</small></p></div>
+                <div class="current"><span></span><p><b>8 officials exposed</b><small>Today · across 3 provinces</small></p></div>
+              </div>
+            </article>
+          </section>
+        </main>
+      </section>
+
+      <section id="briefing-screen" class="screen briefing-screen" aria-label="Case briefing">
+        <header class="case-header transparent">
+          <button class="back-btn" data-go-dashboard>← DESK</button>
+          <span>CASE PF-071 / CONFIDENTIAL</span>
+        </header>
+        <main class="briefing-content">
+          <div class="location-stamp">SINDHUPALCHOK · BAGMATI PROVINCE</div>
+          <p class="eyebrow red">CASE BRIEFING</p>
+          <h1>The road that exists<br /><em>only on paper.</em></h1>
+          <div class="briefing-story">
+            <blockquote>
+              “Every monsoon, we carry the sick for four hours. They told us the road was finished.”
+            </blockquote>
+            <p>— Maya Tamang, resident of Kalopani Ward 6</p>
+          </div>
+          <div class="briefing-facts">
+            <div><span>ALLOCATED</span><b>NPR 48M</b></div>
+            <div><span>REPORTED STATUS</span><b>100% COMPLETE</b></div>
+            <div><span>ACTUAL ROAD</span><b>0.0 KM</b></div>
+          </div>
+          <div class="briefing-warning">
+            <span>!</span>
+            <p><b>The municipal office knows the audit has leaked.</b> Evidence may be destroyed once you begin.</p>
+          </div>
+          <button id="start-investigation-btn" class="primary-btn wide">
+            Open investigation <span>→</span>
+          </button>
+        </main>
+      </section>
+
+      <section id="game-screen" class="screen game-screen" aria-label="Active investigation">
+        <header class="case-header">
+          <button class="back-btn" data-go-dashboard>← DESK</button>
+          <div class="case-title-mini"><span>PF-071</span><b>PROJECT SETO BATO</b></div>
+          <div class="case-clock"><span>CASE GOES COLD</span><b id="case-clock">08:00</b></div>
+        </header>
+
+        <div class="rival-strip">
+          <span class="live-label"><i></i> LIVE RACE</span>
+          <div class="rival">
+            <span>You</span><div><i id="you-race-bar"></i></div><b id="you-race-value">0%</b>
+          </div>
+          <div class="rival">
+            <span>Aayush</span><div><i id="rival-race-bar"></i></div><b id="rival-race-value">12%</b>
+          </div>
+        </div>
+
+        <main class="game-layout">
+          <aside class="game-sidebar">
+            <p class="eyebrow">INVESTIGATION</p>
+            <nav class="game-tabs" aria-label="Investigation tools">
+              <button class="game-tab active" data-tab="leads"><span>01</span> Leads <b id="leads-count">4</b></button>
+              <button class="game-tab" data-tab="evidence"><span>02</span> Evidence <b id="evidence-count">0</b></button>
+              <button class="game-tab" data-tab="board"><span>03</span> Case board <b>↗</b></button>
+              <button class="game-tab" data-tab="publish"><span>04</span> Publish <b>!</b></button>
+            </nav>
+            <div class="credibility-meter">
+              <span>CREDIBILITY</span><b id="credibility-value">50</b>
+              <div><i id="credibility-bar"></i></div>
+              <small id="credibility-label">Unproven theory</small>
+            </div>
+            <div class="actions-meter">
+              <span>ACTIONS LEFT</span>
+              <div id="action-pips"></div>
+            </div>
+          </aside>
+
+          <section class="game-workspace">
+            <div id="leads-tab" class="tab-content active">
+              <div class="workspace-heading">
+                <div>
+                  <p class="eyebrow">AVAILABLE LEADS</p>
+                  <h2>Where do you look first?</h2>
+                  <p>Every move costs time. Your first lead may be designed to mislead you.</p>
+                </div>
+                <span class="tip">Question the obvious.</span>
+              </div>
+              <div id="lead-grid" class="lead-grid"></div>
+            </div>
+
+            <div id="evidence-tab" class="tab-content">
+              <div class="workspace-heading">
+                <div>
+                  <p class="eyebrow">EVIDENCE LOCKER</p>
+                  <h2>Collected material</h2>
+                  <p>Verified evidence strengthens credibility. Red herrings weaken it.</p>
+                </div>
+              </div>
+              <div id="evidence-locker" class="evidence-locker"></div>
+            </div>
+
+            <div id="board-tab" class="tab-content">
+              <div class="workspace-heading">
+                <div>
+                  <p class="eyebrow">CORRUPTION NETWORK</p>
+                  <h2>Connect the case</h2>
+                  <p>Select the three facts that prove motive, method, and benefit.</p>
+                </div>
+              </div>
+              <div class="case-board" id="case-board">
+                <svg class="board-lines" viewBox="0 0 900 460" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M450 230 L155 105 M450 230 L745 105 M450 230 L155 355 M450 230 L745 355" />
+                </svg>
+                <div class="suspect-card central">
+                  <span>PRIMARY SUBJECT</span><b>WARD CHAIR<br />HARI B. THAPA</b><small>Approved final completion report</small>
+                </div>
+                <div class="board-slot slot-a" data-slot="contract"><span>?</span><b>CONTRACT</b></div>
+                <div class="board-slot slot-b" data-slot="money"><span>?</span><b>MONEY</b></div>
+                <div class="board-slot slot-c" data-slot="witness"><span>?</span><b>WITNESS</b></div>
+                <div class="board-slot slot-d" data-slot="motive"><span>?</span><b>MOTIVE</b></div>
+              </div>
+            </div>
+
+            <div id="publish-tab" class="tab-content">
+              <div class="workspace-heading">
+                <div>
+                  <p class="eyebrow">EDITOR'S DESK</p>
+                  <h2>Are you ready to publish?</h2>
+                  <p>A weak accusation costs credibility. A complete case changes the record.</p>
+                </div>
+              </div>
+              <div class="publish-layout">
+                <div class="publication-preview">
+                  <span class="paper-kicker">THE KATHMANDU RECORD / SPECIAL INVESTIGATION</span>
+                  <h3>Millions spent.<br />No road built.</h3>
+                  <p>Evidence points to a coordinated ghost-project scheme in Kalopani Ward 6.</p>
+                  <div class="byline">INVESTIGATION BY <b id="preview-byline">SAJHA REPORTER</b></div>
+                </div>
+                <div class="publish-checklist">
+                  <h3>Editorial checks</h3>
+                  <div id="publish-checks"></div>
+                  <button id="publish-btn" class="primary-btn wide" disabled>
+                    Publish exposé <span>→</span>
+                  </button>
+                  <small>You can publish at 70 credibility with at least 3 verified facts.</small>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </section>
+
+      <section id="result-screen" class="screen result-screen" aria-label="Exposé result">
+        <div class="result-flash"></div>
+        <div class="result-content">
+          <p class="eyebrow red">BREAKING INVESTIGATION</p>
+          <div class="newspaper">
+            <div class="paper-top">
+              <span>THE KATHMANDU RECORD</span>
+              <span>SPECIAL EDITION · VERIFIED</span>
+            </div>
+            <h1>THE GHOST ROAD<br />EXPOSED</h1>
+            <div class="paper-columns">
+              <div class="paper-photo"><span>PF</span><small>FIELD EVIDENCE / KALOPANI</small></div>
+              <div>
+                <h2>NPR 48 million trail leads back to ward chair's family</h2>
+                <p>
+                  Documents, testimony, and transaction records reveal how a public road was
+                  completed on paper while villagers were left stranded.
+                </p>
+                <p class="result-byline">EXPOSÉ BY <b id="result-name">SAJHA REPORTER</b></p>
+              </div>
+            </div>
+          </div>
+          <div class="result-stats">
+            <div><span>CASE CREDIBILITY</span><b id="result-credibility">92</b></div>
+            <div><span>REPUTATION EARNED</span><b id="result-rep">+640</b></div>
+            <div><span>RACE POSITION</span><b>1ST</b></div>
+          </div>
+          <p class="crowd-reaction"><span>2,418</span> citizens are reading your exposé now.</p>
+          <div class="result-actions">
+            <button id="share-btn" class="secondary-btn">Share breaking card</button>
+            <button id="return-btn" class="primary-btn">Return to newsroom <span>→</span></button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="modal-backdrop" class="modal-backdrop" aria-hidden="true">
+      <div id="lead-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button id="close-modal" class="modal-close" aria-label="Close">×</button>
+        <div id="modal-content"></div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/app.ts"></script>
+  </body>
+</html>
