@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#120f18" />
+    <meta
+      name="description"
+      content="Parda Faas — a Nepali civic investigation platformer."
+    />
+    <title>Parda Faas — पर्दाफास</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bangers&family=Mukta:wght@400;500;600;700&family=Teko:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div class="grain"></div>
+      <div class="audio-control" id="audio-control">
+        <button id="sound-toggle" type="button" aria-pressed="false" title="Enable or mute game audio">
+          <span id="sound-icon">🔊</span><b id="sound-label">ENABLE SOUND</b>
+        </button>
+        <input id="sound-volume" type="range" min="0" max="100" value="65" aria-label="Game sound volume" />
+      </div>
+
+      <section id="intro-screen" class="screen intro-screen active">
+        <div class="intro-symbol" aria-hidden="true">
+          <span class="lens-ring"></span>
+          <span class="lens-handle"></span>
+          <span class="eye">सत्य</span>
+        </div>
+        <p class="eyebrow">A CIVIC INVESTIGATION GAME</p>
+        <h1>पर्दाफास</h1>
+        <p class="roman-title">PARDA FAAS</p>
+        <p class="tagline">Expose the corrupt before they cover their tracks.</p>
+        <button class="primary-btn" id="enter-btn">
+          <span>ENTER THE NEWSROOM</span>
+          <kbd>↵</kbd>
+        </button>
+        <p class="disclaimer">Fictional · For educational & entertainment purposes</p>
+      </section>
+
+      <section id="hub-screen" class="screen hub-screen">
+        <canvas id="hub-canvas" width="1440" height="810" aria-label="Interactive Kathmandu newsroom hub"></canvas>
+        <header class="hub-topbar">
+          <div class="brand-mini"><span class="brand-mark">प</span><div><b>PARDA FAAS NEWSROOM</b><small>KATHMANDU CITY DESK</small></div></div>
+          <div class="hub-status">
+            <span>◆ <b id="hub-cred">120</b> CREDIBILITY</span>
+            <span>🔥 <b id="hub-streak">1</b> DAY STREAK</span>
+            <span>🎖 <b id="hub-badge">ROOKIE PRESS PASS</b></span>
+            <span class="heat-chip">HEAT <b id="hub-heat">0</b></span>
+          </div>
+        </header>
+        <div class="hub-welcome">
+          <small>YOUR NEWSROOM · WALK WITH <kbd>A</kbd><kbd>D</kbd></small>
+          <b id="hub-objective">Visit the Editor’s Desk to choose a case.</b>
+        </div>
+        <div id="hub-prompt" class="hub-prompt hidden"><kbd>E</kbd><span>ENTER</span></div>
+        <div class="hub-people" id="hub-people"></div>
+        <footer class="hub-footer">
+          <span><kbd>A</kbd><kbd>D</kbd> WALK</span><span><kbd>E</kbd> ENTER LOCATION</span>
+          <span>Other investigators shown as newsroom silhouettes</span>
+        </footer>
+
+        <div id="archive-panel" class="overlay-panel archive-panel">
+          <button class="overlay-close" id="archive-close">×</button>
+          <p class="section-kicker">NEWSROOM ARCHIVES</p>
+          <h2>Your investigation record.</h2>
+          <div id="archive-content" class="archive-content"></div>
+        </div>
+
+        <div id="tip-panel" class="overlay-panel tip-panel">
+          <button class="overlay-close" id="tip-close">×</button>
+          <p class="section-kicker">ANONYMOUS TIP LINE · DAILY</p>
+          <h2 id="tip-title">Ghost Teachers in Pokhara</h2>
+          <p id="tip-story"></p>
+          <div class="tip-meta">
+            <span><small>TIME LIMIT</small><b>02:00</b></span>
+            <span><small>REWARD</small><b id="tip-reward">RARE PRESS BADGE</b></span>
+            <span><small>STATUS</small><b id="tip-status">AVAILABLE</b></span>
+          </div>
+          <button class="primary-btn" id="start-tip-btn">INVESTIGATE TODAY’S TIP</button>
+        </div>
+
+        <div id="squad-panel" class="overlay-panel squad-panel">
+          <button class="overlay-close" id="squad-close">×</button>
+          <p class="section-kicker">ASYNCHRONOUS SQUAD RAID</p>
+          <h2>The Airport Smuggling Ring</h2>
+          <p>Four investigators share one timer, one integrity pool, and one case board. Your decisions affect everyone.</p>
+          <div id="squad-roster-preview" class="squad-roster-preview"></div>
+          <div class="squad-warning">PUBLIC GOODS RULE · A failed shortcut damages the entire newsroom.</div>
+          <button class="primary-btn" id="start-raid-btn">ASSEMBLE SQUAD</button>
+        </div>
+      </section>
+
+      <section id="menu-screen" class="screen">
+        <header class="topbar">
+          <div class="brand-mini">
+            <span class="brand-mark">प</span>
+            <div><b>पर्दाफास</b><small>THE NEWSROOM</small></div>
+          </div>
+          <div class="profile-strip">
+            <button class="text-btn" id="locker-back-btn">← CITY HUB</button>
+            <div class="streak"><span>🔥</span><b id="streak-count">1</b><small>DAY STREAK</small></div>
+            <div class="cred"><span>◆</span><b id="profile-cred">120</b><small>CREDIBILITY</small></div>
+            <button class="shop-nav-btn" id="shop-btn"><span>◆</span> INVESTIGATOR SHOP</button>
+            <div class="rank-chip">ROOKIE</div>
+          </div>
+        </header>
+
+        <div class="ticker">
+          <span class="ticker-label">LIVE DESK</span>
+          <div class="ticker-window">
+            <div class="ticker-copy">
+              BREAKING: Ghost road budget resurfaces in Ward 09
+              <i>•</i> Missing school funds traced to shell supplier
+              <i>•</i> Citizens demand receipts, not speeches
+              <i>•</i> Your next lead is waiting
+            </div>
+          </div>
+          <span class="ticker-time">KTM 18:42</span>
+        </div>
+
+        <main class="menu-layout">
+          <aside class="case-rail">
+            <p class="section-kicker">ACTIVE DESK</p>
+            <h2>Cases need<br />an investigator.</h2>
+            <div class="neglected-card">
+              <span class="pulse-dot"></span>
+              <div><b>Case #34</b><small>NEGLECTED FOR 6 DAYS</small></div>
+              <strong>0</strong>
+              <small>ACTIVE</small>
+            </div>
+            <p class="if-not-you">यदि तपाईं होइन भने, को?<br /><span>If not you, who?</span></p>
+            <div class="daily-card">
+              <span>DAILY BRIEF</span>
+              <b>+25% credibility</b>
+              <small>for neglected cases</small>
+            </div>
+          </aside>
+
+          <section class="menu-main">
+            <div class="menu-heading">
+              <div>
+                <p class="section-kicker">CHOOSE YOUR INVESTIGATOR</p>
+                <h2>Who breaks the story?</h2>
+              </div>
+              <p id="character-count">01 / 07</p>
+            </div>
+            <div id="character-stage" class="character-stage">
+              <button class="arrow-btn" id="prev-character" aria-label="Previous investigator">‹</button>
+              <div class="character-art" id="character-art"></div>
+              <div class="character-copy">
+                <div class="archetype" id="char-archetype">FAST & AGGRESSIVE</div>
+                <div class="character-access" id="character-access">OWNED</div>
+                <h3 id="char-name">Balen</h3>
+                <p id="char-nepali">बालेन · URBAN WARRIOR</p>
+                <blockquote id="char-quote">“Files don't lie. People do.”</blockquote>
+                <div class="ability-card">
+                  <span id="ability-icon">⚒</span>
+                  <div>
+                    <small>SPECIAL ABILITY · <kbd>Q</kbd></small>
+                    <b id="ability-name">DEMO MODE</b>
+                    <p id="ability-desc">Smashes through traps and exposes nearby evidence.</p>
+                  </div>
+                </div>
+                <div class="stats" id="char-stats"></div>
+              </div>
+              <button class="arrow-btn" id="next-character" aria-label="Next investigator">›</button>
+            </div>
+            <button class="primary-btn investigate-btn" id="choose-case-btn">
+              <span>CHOOSE A CASE</span><kbd>↵</kbd>
+            </button>
+          </section>
+
+          <aside class="desk-rail">
+            <div class="desk-card">
+              <p class="section-kicker">YOUR DESK</p>
+              <div class="big-stat"><b id="solved-count">0</b><span>CASES<br />EXPOSED</span></div>
+              <div class="mini-row"><span>BEST CREDIBILITY</span><b id="best-cred">—</b></div>
+              <div class="mini-row"><span>INVESTIGATOR RANK</span><b>ROOKIE</b></div>
+              <div class="mini-row"><span>FIELD EXPERIENCE</span><b id="xp-value">0 XP</b></div>
+            </div>
+            <div class="tip-card">
+              <span>FIELD NOTE 01</span>
+              <p>Verify the story that feels <em>too</em> obvious. A planted clue often arrives first.</p>
+            </div>
+          </aside>
+        </main>
+      </section>
+
+      <section id="shop-screen" class="screen">
+        <header class="topbar compact">
+          <button class="text-btn" id="shop-back-btn">← CITY HUB</button>
+          <div class="brand-mini"><span class="brand-mark">प</span><div><b>INVESTIGATOR SHOP</b><small>BUILD YOUR NEWSROOM</small></div></div>
+          <div class="profile-strip"><div class="cred"><span>◆</span><b id="shop-cred">120</b><small>AVAILABLE CREDIBILITY</small></div></div>
+        </header>
+        <main class="shop-layout">
+          <div class="shop-heading">
+            <div>
+              <p class="section-kicker">RECRUIT SPECIALISTS</p>
+              <h2>Every case needs the right mind.</h2>
+              <p>Earn credibility by publishing strong investigations. Spend it to recruit permanent newsroom specialists with new abilities.</p>
+            </div>
+            <div class="shop-balance"><small>YOUR BALANCE</small><b><span>◆</span> <i id="shop-balance">120</i></b></div>
+          </div>
+          <div id="shop-grid" class="shop-grid"></div>
+          <p class="shop-note">All unlocks are permanent on this device · Credibility is earned through completed cases</p>
+        </main>
+      </section>
+
+      <section id="level-screen" class="screen">
+        <header class="topbar compact">
+          <button class="text-btn" id="back-menu-btn">← CITY HUB</button>
+          <div class="brand-mini"><span class="brand-mark">प</span><div><b>CASE BOARD</b><small>SELECT ASSIGNMENT</small></div></div>
+          <div class="profile-strip"><div class="cred"><span>◆</span><b id="level-cred">120</b><small>CREDIBILITY</small></div></div>
+        </header>
+        <main class="level-layout">
+          <div class="level-intro">
+            <p class="section-kicker">OPEN INVESTIGATIONS</p>
+            <h2>Pick up the trail.</h2>
+            <p>Each case is fictional, but the methods are real. Collect credible evidence, reject interference, publish the truth.</p>
+          </div>
+          <div id="level-grid" class="level-grid"></div>
+          <div class="controls-ribbon">
+            <span><kbd>A</kbd><kbd>D</kbd> MOVE</span>
+            <span><kbd>SPACE</kbd> JUMP</span>
+            <span><kbd>E</kbd> INVESTIGATE</span>
+            <span><kbd>Q</kbd> SPECIAL</span>
+            <span><kbd>F</kbd> SHIELD</span>
+            <span><kbd>P</kbd> PUBLISH</span>
+          </div>
+        </main>
+      </section>
+
+      <section id="game-screen" class="screen game-screen">
+        <canvas id="game-canvas" width="1440" height="810" aria-label="Parda Faas game"></canvas>
+        <div class="game-vignette"></div>
+        <header class="game-hud">
+          <div class="hud-character">
+            <div id="hud-avatar" class="hud-avatar"></div>
+            <div><small>INVESTIGATOR</small><b id="hud-name">BALEN</b></div>
+          </div>
+          <div class="hud-case">
+            <small id="hud-case-label">CASE 01 · WARD COUNCILLOR</small>
+            <b id="hud-case-title">THE GHOST ROAD</b>
+          </div>
+          <div class="hud-timer">
+            <small>OFFICIAL COVERS TRACKS IN</small>
+            <b id="timer-value">03:00</b>
+          </div>
+        </header>
+        <nav class="quick-keys" aria-label="Case shortcuts">
+          <button id="quick-publish" type="button"><kbd>P</kbd><span>PUBLISH</span></button>
+          <button id="quick-case-file" type="button"><kbd>TAB</kbd><span>OPEN CASE BOARD</span></button>
+        </nav>
+        <aside class="evidence-hud">
+          <small>CASE CREDIBILITY</small>
+          <div class="credibility-number"><b id="game-cred">0</b><span>%</span></div>
+          <div class="evidence-track" id="evidence-track"></div>
+          <div class="integrity-label"><span>INTEGRITY</span><b id="integrity-value">100</b></div>
+          <div class="bar"><i id="integrity-bar"></i></div>
+          <div class="special-label"><span id="special-hud-name">DEMO MODE</span><b id="special-key">Q</b></div>
+          <div class="bar special"><i id="special-bar"></i></div>
+        </aside>
+        <div class="objective-hud">
+          <small>CURRENT LEAD</small>
+          <b id="objective-text">Follow the paper trail</b>
+        </div>
+        <div id="prompt-bubble" class="prompt-bubble hidden"><kbd>E</kbd><span>INVESTIGATE</span></div>
+        <div id="toast-stack" class="toast-stack"></div>
+        <aside id="squad-hud" class="squad-hud hidden">
+          <small>SHARED NEWSROOM CONTRIBUTIONS</small>
+          <div id="squad-contributions"></div>
+        </aside>
+        <div class="audience-feed">
+          <span class="live-eye">● LIVE</span>
+          <div class="audience-window"><p id="audience-message">Citizens are following this investigation...</p></div>
+        </div>
+        <div id="combo-pop" class="combo-pop"></div>
+        <div id="ready-stamp" class="ready-stamp">EXPOSÉ READY</div>
+        <footer class="game-controls">
+          <span><kbd>A</kbd><kbd>D</kbd> MOVE</span><span><kbd>SPACE</kbd> JUMP</span><span><kbd>E</kbd> INVESTIGATE</span><span><kbd>Q</kbd> SPECIAL</span><span><kbd>F</kbd> SHIELD</span><span><kbd>P</kbd> PUBLISH</span><span><kbd>TAB</kbd> CASE FILE</span>
+        </footer>
+
+        <div id="case-file" class="overlay-panel case-file">
+          <button class="overlay-close" data-close="case-file">×</button>
+          <p class="section-kicker">LIVE CASE BOARD · SELECT TWO CARDS TO LINK</p>
+          <h2 id="file-title">The Ghost Road</h2>
+          <div class="board-status">
+            <span id="board-instruction">Connect verified evidence into one chain.</span>
+            <b id="board-links">0 LINKS</b>
+          </div>
+          <div id="case-board" class="case-board">
+            <svg id="board-lines" aria-hidden="true"></svg>
+            <div id="file-evidence"></div>
+          </div>
+          <div class="board-footer">
+            <p id="file-note"></p>
+            <div class="publish-readiness">
+              <small>CASE READINESS</small>
+              <b id="readiness-value">0%</b>
+            </div>
+            <button class="board-publish-btn" id="board-publish-btn" type="button" disabled>
+              <kbd>P</kbd><span>CONNECT EVIDENCE TO PUBLISH</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="challenge-panel" class="overlay-panel challenge-panel">
+          <div class="challenge-topline">
+            <span id="challenge-type">WITNESS INTERVIEW</span>
+            <b id="challenge-time">10.0</b>
+          </div>
+          <h2 id="challenge-title">Build their trust.</h2>
+          <p id="challenge-copy"></p>
+          <div id="challenge-body"></div>
+          <div class="challenge-meter">
+            <span id="challenge-meter-label">TRUST</span>
+            <div class="bar"><i id="challenge-meter-bar"></i></div>
+            <b id="challenge-meter-value">30%</b>
+          </div>
+          <p class="challenge-hint" id="challenge-hint"></p>
+        </div>
+
+        <div id="briefing-panel" class="overlay-panel briefing-panel">
+          <div class="briefing-stamp">CONFIDENTIAL · CASE INTAKE</div>
+          <p class="section-kicker" id="briefing-label">CASE 01 · WARD 09</p>
+          <h2 id="briefing-title">The Ghost Road</h2>
+          <p class="briefing-allegation" id="briefing-story"></p>
+          <div class="briefing-grid">
+            <div><small>SUBJECT</small><b id="briefing-official"></b></div>
+            <div><small>LOCATION</small><b id="briefing-location"></b></div>
+            <div><small>PROOF REQUIRED</small><b id="briefing-required"></b></div>
+          </div>
+          <div class="briefing-note">
+            <span>EDITOR’S DIRECTION</span>
+            <p id="briefing-note"></p>
+          </div>
+          <button class="primary-btn" id="begin-case-btn">OKAY · BEGIN INVESTIGATION <kbd>↵</kbd></button>
+        </div>
+
+        <div id="pause-panel" class="overlay-panel pause-panel">
+          <p class="section-kicker">INVESTIGATION PAUSED</p>
+          <h2>Hold the front page.</h2>
+          <button class="primary-btn" id="resume-btn">RESUME CASE</button>
+          <button class="secondary-btn" id="abandon-btn">RETURN TO CASE BOARD</button>
+        </div>
+        <div id="publish-cinematic" class="publish-cinematic">
+          <div class="cinematic-type"><span>●</span> PUBLISHING THE TRUTH</div>
+        </div>
+      </section>
+
+      <section id="result-screen" class="screen result-screen">
+        <div class="result-backdrop"></div>
+        <div class="newspaper-wrap">
+          <div class="result-kicker">EXTRA · EXTRA · KATHMANDU EDITION</div>
+          <article class="newspaper" id="newspaper">
+            <header>
+              <span>स्थापित २०८३</span>
+              <h1>THE PARDA FAAS POST</h1>
+              <span>TRUTH HAS RECEIPTS</span>
+            </header>
+            <div class="paper-meta"><span>KATHMANDU, NEPAL</span><b>BREAKING INVESTIGATION</b><span id="paper-date">29 JUNE 2026</span></div>
+            <h2 id="result-headline">ROOKIE INVESTIGATOR EXPOSES WARD GHOST ROAD</h2>
+            <div class="paper-body">
+              <div class="paper-photo" id="paper-photo"><span>पर्दाफास</span></div>
+              <div>
+                <p class="byline" id="result-byline">BY BALEN · SPECIAL INVESTIGATION</p>
+                <p id="result-story">A complete evidence trail has revealed where the public budget disappeared.</p>
+                <div class="result-stats">
+                  <div><b id="result-cred">94%</b><small>CREDIBILITY</small></div>
+                  <div><b id="result-evidence">5/5</b><small>VERIFIED</small></div>
+                  <div><b id="result-integrity">100</b><small>INTEGRITY</small></div>
+                </div>
+                <div class="case-rating">
+                  <div class="rating-copy"><small>CASE PERFORMANCE</small><b id="rating-number">4.5 / 5</b></div>
+                  <div class="rating-stars" aria-label="Case rating out of five stars">
+                    <span>★★★★★</span><span id="rating-fill">★★★★★</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <footer>“Accountability is not a spectator sport.”</footer>
+          </article>
+        </div>
+        <div class="result-actions">
+          <p id="result-rankline">You solved your latest case — a promising start, Investigator.</p>
+          <button class="primary-btn" id="next-case-btn">NEXT ASSIGNMENT</button>
+          <button class="secondary-btn" id="replay-btn">REPLAY CASE</button>
+          <button class="text-btn light" id="result-menu-btn">RETURN TO NEWSROOM</button>
+        </div>
+        <div id="result-flash" class="result-flash"></div>
+        <canvas id="confetti-canvas"></canvas>
+      </section>
+    </div>
+    <script defer src="./game.js"></script>
+  </body>
+</html>
